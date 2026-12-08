@@ -1,0 +1,12 @@
+PREFIX task: <http://redpencil.data.gift/vocabularies/tasks/>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?task WHERE {
+  ?task dct:isPartOf ?job.
+  ?task a task:Task .
+  ?task <http://www.w3.org/ns/adms#status> ?status .
+  VALUES ?status {
+    <http://redpencil.data.gift/id/concept/JobStatus/busy>
+    <http://redpencil.data.gift/id/concept/JobStatus/scheduled>
+  }
+  ?job <http://www.w3.org/ns/adms#status> <http://redpencil.data.gift/id/concept/JobStatus/busy> .
+} LIMIT 1
