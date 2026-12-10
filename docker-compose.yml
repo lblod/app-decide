@@ -401,8 +401,9 @@ services:
       LLM_MAX_RETRIES: 3
       MISTRAL_MODEL: 'ministral-14b-2512'
       CONFIG_PATH: '/config/config.json'
-      COMPOSE_FILE: /tmp/docker-compose.yaml
-      COMPOSE_SERVICE: entity-linking
+      # config parts tracked for the agent: env vars in one ENVIRONMENT part, plus the config file(s)
+      CONFIG_PATHS: /config/config.json
+      CONFIG_ENV_VARS: TARGET_GRAPH,DEFAULT_GRAPH,OLLAMA_HOST,NOMINATIM_ENDPOINT,JOB_GRAPH,AI_GRAPH,LLM_PROVIDER,LLM_MAX_RETRIES
     logging: *default-logging
     labels:
       - logging=true
@@ -410,7 +411,6 @@ services:
       - database:database
     volumes:
       - ./config/nel/config:/config
-      - ./docker-compose.yml:/tmp/docker-compose.yaml
     restart: always
   pdf-scraper:
     image: semanticai/decide-pdf-scraper:1.0.0
@@ -455,13 +455,12 @@ services:
       ALLOW_MU_AUTH_SUDO: true
       MOUNTED_SHARE_FOLDER: '/mnt/share'
       CONFIG_PATH: '/config/config.json'
-      COMPOSE_FILE: /tmp/docker-compose.yaml
-      COMPOSE_SERVICE: pdf-content
-      IGNORE_MOUNT_REGEX: '^(/data)|(/app)|(/mnt)'
+      # config parts tracked for the agent: env vars in one ENVIRONMENT part, plus the config file(s)
+      CONFIG_PATHS: /config/config.json
+      CONFIG_ENV_VARS: APACHE_TIKA_URL,MOUNTED_SHARE_FOLDER,TARGET_GRAPH,JOB_GRAPH,DATA_CONTAINER_GRAPH,HARVEST_COLLECTIONS_GRAPH,REMOTE_OBJECT_GRAPH,FILES_GRAPH,OPARL_TEMP_GRAPH,OSLO_TEMP_GRAPH,PUBLICATION_GRAPH,EXPRESSIONS_GRAPH,WORKS_GRAPH,MANIFESTATIONS_GRAPH,AI_GRAPH
     volumes:
       - ./data/files:/mnt/share
       - ./config/pdf-content/config.json:/config/config.json:ro # Mount config as read-only
-      - ./docker-compose.yml:/tmp/docker-compose.yaml
     labels:
       - logging=true
     restart: always
@@ -524,11 +523,11 @@ services:
       AI_GRAPH: http://mu.semte.ch/graphs/public/pdf
       ALLOW_MU_AUTH_SUDO: true
       CONFIG_PATH: '/config/config.json'
-      COMPOSE_FILE: /tmp/docker-compose.yaml
-      COMPOSE_SERVICE: named-entity-recognition
+      # config parts tracked for the agent: env vars in one ENVIRONMENT part, plus the config file(s)
+      CONFIG_PATHS: /config/config.json
+      CONFIG_ENV_VARS: TARGET_GRAPH,JOB_GRAPH,DATA_CONTAINER_GRAPH,HARVEST_COLLECTIONS_GRAPH,REMOTE_OBJECT_GRAPH,FILES_GRAPH,OPARL_TEMP_GRAPH,OSLO_TEMP_GRAPH,PUBLICATION_GRAPH,EXPRESSIONS_GRAPH,WORKS_GRAPH,MANIFESTATIONS_GRAPH,AI_GRAPH
     volumes:
       - ./config/ner/config.json:/config/config.json:ro # Mount config as read-only
-      - ./docker-compose.yml:/tmp/docker-compose.yaml
     depends_on:
       - virtuoso
     labels:
@@ -577,15 +576,15 @@ services:
       ALLOW_MU_AUTH_SUDO: true
       NOMINATIM_ENDPOINT: http://nominatim:8080/
       CONFIG_PATH: '/config/config.json'
-      COMPOSE_FILE: /tmp/docker-compose.yaml
-      COMPOSE_SERVICE: codelist-labeling
+      # config parts tracked for the agent: env vars in one ENVIRONMENT part, plus the config file(s)
+      CONFIG_PATHS: /config/config.json
+      CONFIG_ENV_VARS: TARGET_GRAPH,JOB_GRAPH,DATA_CONTAINER_GRAPH,HARVEST_COLLECTIONS_GRAPH,REMOTE_OBJECT_GRAPH,FILES_GRAPH,OPARL_TEMP_GRAPH,OSLO_TEMP_GRAPH,PUBLICATION_GRAPH,EXPRESSIONS_GRAPH,WORKS_GRAPH,MANIFESTATIONS_GRAPH,AI_GRAPH,NOMINATIM_ENDPOINT
     restart: always
     labels:
       - logging=true
     logging: *default-logging
     volumes:
       - ./config/codelist/config.json:/config/config.json:ro # Mount config as read-only
-      - ./docker-compose.yml:/tmp/docker-compose.yaml
   ##################################
   ### elastic and embeddings
   ##################################
